@@ -1,0 +1,22 @@
+﻿Test ID,Feature,Test Input / Procedure,Expected Result (Answer Key),Recorded Status / Evidence
+TC-01,Application startup,Run python main.py with a webcam available,Application starts and opens one OpenCV preview window.,Passed - confirmed during final-folder run
+TC-02,Face detection,Place one face in front of the webcam,Face Landmarker returns detected=True and facial anchor points.,Passed - confirmed during integration
+TC-03,No-face handling,Move out of the camera frame,No face filter is applied; the application continues running.,Not separately recorded
+TC-04,Sunglasses,Press 1 while a face is visible,Sunglasses overlay appears around the eye landmarks.,Passed - confirmed during integration
+TC-05,Classic glasses,Press 2 while a face is visible,Classic glasses overlay appears around the eye landmarks.,Passed - confirmed during integration
+TC-06,Modern glasses,Press 3 while a face is visible,Modern glasses overlay appears around the eye landmarks.,Passed - confirmed during integration
+TC-07,Beard,Press 4 while a face is visible,Beard overlay appears around the lower face.,Passed - confirmed during integration
+TC-08,Mustache,Press 5 while a face is visible,Mustache overlay appears near the nose / upper lip.,Passed - confirmed during integration
+TC-09,Stubble,Press 6 while a face is visible,Stubble overlay appears around the lower face.,Passed - confirmed during integration
+TC-10,Neon face lines,Press 7 while a face is visible,Neon facial landmark lines are drawn on the face.,Passed - confirmed during final-folder run
+TC-11,Freckles,Press 8 while a face is visible,Freckles effect is drawn on the face.,Passed - confirmed during final-folder run
+TC-12,Face paint,Press 9 while a face is visible,Face-paint effect is drawn on the face.,Passed - confirmed during final-folder run
+TC-13,Cyberpunk,Press C while a face is visible,Cyberpunk effect is applied to the face.,Passed - confirmed during integration
+TC-14,Black and white,Press B,The processed preview changes to grayscale while retaining three color channels.,Passed - confirmed during integration
+TC-15,Sepia,Press P,The preview receives a sepia tone.,Passed - confirmed during final-folder run
+TC-16,Skin smoothing,Press M while a face is visible,Skin smoothing effect is applied to skin-like regions.,Passed - confirmed during integration
+TC-17,Reset,Press 0 after selecting a filter/effect,Active face filter and image effect are cleared.,Passed - confirmed during final-folder run
+TC-18,Photo capture,Press S in the main application,A PNG file is saved under captures/photos and has non-zero size.,Passed - log confirmed saved PNG; user confirmed file opened
+TC-19,Video recording,Press R to start; press R again to stop,A playable video file is saved under captures/videos.,Passed - log confirmed MP4 save; user confirmed file opened
+TC-20,Filter switching during recording,"Start recording, then change a face filter or image effect",Subsequent recorded frames reflect the currently processed frame.,Passed - recording log showed filter/effect changes during session
+TC-21,Application exit,Press Q,Recording is finalized if active; camera and windows are released.,Passed - clean exit observed

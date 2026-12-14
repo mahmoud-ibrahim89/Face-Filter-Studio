@@ -1,3 +1,10 @@
+# Make project modules importable when this test is launched directly.
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import cv2
 
@@ -10,9 +17,10 @@ from facial_hair_filters import (
     apply_stubble
 )
 
+# Keep the test shortcuts aligned with controls.py and main.py.
 filters = {
-    ord("4"): (apply_mustache, "Mustache"),
-    ord("5"): (apply_beard, "Beard"),
+    ord("4"): (apply_beard, "Beard"),
+    ord("5"): (apply_mustache, "Mustache"),
     ord("6"): (apply_stubble, "Stubble")
 }
 

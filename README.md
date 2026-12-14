@@ -1,183 +1,169 @@
 # Face Filter Studio
 
+**Team 14 | Computer Perception | Minia National University (MNU)**
+
+## Academic Information
+
+- University: Minia National University (MNU)
+- Faculty: Faculty of Computers and Information
+- Program: Artificial Intelligence (AI)
+- Academic year: Fourth Year
+- Course: Computer Perception
+- Instructor: Dr. Mahmoud Darar
+- Teaching Assistant / Supervisor: Alaa Nagi
+- Team Leader: Mahmoud Ibrahim Eldesouky Ali
+
 ## Project Overview
 
-Face Filter Studio is a real-time Computer Vision application developed using Python, OpenCV, and MediaPipe.
-
-The application uses a webcam to detect faces, identify facial landmarks, and apply different filters and visual effects in real time.
-
-Users can control the application using keyboard shortcuts without requiring a graphical user interface.
+Face Filter Studio is a real-time computer-vision application built with Python, OpenCV, and MediaPipe. It uses a webcam to detect a face, estimate facial landmarks, and apply overlays and image effects to live frames. The application is controlled through keyboard shortcuts in an OpenCV preview window and does not require a separate GUI framework.
 
 ## Main Features
 
-### 1. Face Detection
-- Real-time face detection.
-- Facial landmark detection.
-- Identification of eyes, nose, mouth, and chin.
+### Face Detection and Landmarks
+- Detects a face in the current camera frame.
+- Estimates facial landmarks and derives anchor points for the eyes, nose, mouth, and chin.
 
-### 2. Virtual Eyewear Filters
-- Sunglasses.
-- Classic Glasses.
-- Modern Glasses.
+### Virtual Eyewear
+- Sunglasses (`1`)
+- Classic glasses (`2`)
+- Modern glasses (`3`)
 
-### 3. Facial Hair Filters
-- Beard.
-- Mustache.
-- Stubble.
+### Facial Hair Overlays
+- Beard (`4`)
+- Mustache (`5`)
+- Stubble (`6`)
 
-### 4. Creative AR Face Effects
-- Neon Face Lines.
-- Freckles.
-- Face Paint.
-- Cyberpunk Effect.
+### Creative AR Effects
+- Neon face lines (`7`)
+- Freckles (`8`)
+- Face paint (`9`)
+- Cyberpunk effect (`C`)
 
-### 5. Image Processing Effects
-- Black & White.
-- Sepia.
-- Skin Smoothing.
-- Brightness and contrast adjustment functions.
+### Image Processing
+- Black and white (`B`)
+- Sepia (`P`)
+- Skin smoothing (`M`)
+- Brightness and contrast helper functions are available in `effects.py`.
 
-### 6. Photo Capture & Video Recording
-- Capture photos with applied filters.
-- Save captured images as PNG files.
-- Record videos with applied filters.
-- Start and stop video recording.
-- Save recorded videos to the computer.
+### Photo Capture and Video Recording
+- Capture the currently processed frame as a PNG image (`S`).
+- Start and stop video recording (`R`).
+- Captured images and videos are saved under `captures/photos/` and `captures/videos/`. These folders are created automatically when needed.
 
-### 7. Keyboard Controls
-Users can control filters, effects, photo capture, and video recording through keyboard shortcuts.
+### General Controls
+- Reset the active face filter and image effects (`0`).
+- Exit the application (`Q`).
 
-## Technologies Used
+## Technologies and Requirements
 
 - Python 3.12
-- OpenCV
-- MediaPipe
-- NumPy
+- MediaPipe 0.10.35
+- OpenCV Contrib 5.1.0.95
+- NumPy 2.5.5
+
+Exact dependency versions are listed in `requirements.txt`. The MediaPipe Face Landmarker model, `face_landmarker.task`, is included in the project root.
+
+## Installation (Windows PowerShell)
+
+Open a terminal in the project root and run each command separately:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+If PowerShell blocks activation in the current terminal session, run the following command once, then activate the environment again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+```
+
+## Run the Application
+
+From the project root, with `.venv` active:
+
+```powershell
+python main.py
+```
+
+The default camera index is `0`. Close other applications that may be using the webcam before launching the project. Click the OpenCV preview window before using keyboard shortcuts.
+
+## Keyboard Shortcuts
+
+| Key | Action |
+|---|---|
+| `1` | Sunglasses |
+| `2` | Classic glasses |
+| `3` | Modern glasses |
+| `4` | Beard |
+| `5` | Mustache |
+| `6` | Stubble |
+| `7` | Neon face lines |
+| `8` | Freckles |
+| `9` | Face paint |
+| `C` | Cyberpunk effect |
+| `B` | Black and white |
+| `P` | Sepia |
+| `M` | Skin smoothing |
+| `S` | Capture photo |
+| `R` | Start / stop video recording |
+| `0` | Reset active effects |
+| `Q` | Exit |
 
 ## Project Structure
 
 ```text
 Face_Filter_Studio/
-│
 ├── main.py
 ├── camera.py
 ├── face_detection.py
 ├── filter_overlay.py
-│
 ├── eyewear_filters.py
 ├── facial_hair_filters.py
 ├── creative_filters.py
 ├── effects.py
 ├── controls.py
 ├── capture.py
-│
 ├── face_landmarker.task
-│
 ├── assets/
 │   ├── eyewear/
 │   └── facial_hair/
-│
-├── captures/
+├── captures/                 # created automatically at runtime
 │   ├── photos/
 │   └── videos/
-│
 ├── tests/
+├── Test_Data/
 ├── requirements.txt
+├── team.txt
+├── Report.pdf
 └── README.md
 ```
 
-## Installation
+## Tests and Test Data
 
-### 1. Install Python
+This is a live webcam application, not a model-training project. It does not train a custom classifier or require a labeled training dataset. Test inputs consist of live webcam frames, face-present and face-absent scenarios, and keyboard commands. Test procedures, expected results (answer key), and recorded manual verification status are provided in `Test_Data/`. Interactive webcam smoke-test scripts are available in `tests/`.
 
-Install Python 3.12.
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-### 3. Activate the Environment (Windows PowerShell)
+Run a test script from the project root, for example:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+python tests\test_facial_hair_live.py
 ```
 
-### 4. Install Required Libraries
+Press `Q` in the preview window to close a live test. Run only one camera test at a time.
 
-```bash
-python -m pip install -r requirements.txt
-```
+## Team Members and Responsibilities
 
-## How to Run
+See `team.txt` for the full team roster, academic names, part numbers, and task assignments.
 
-Run the main application:
+## Current Status
 
-```bash
-python main.py
-```
-
-The webcam will open automatically.
-
-## Keyboard Controls
-
-| Key | Function |
-|---|---|
-| 1 | Sunglasses |
-| 2 | Classic Glasses |
-| 3 | Modern Glasses |
-| 4 | Beard |
-| 5 | Mustache |
-| 6 | Stubble |
-| 7 | Neon Face Lines |
-| 8 | Freckles |
-| 9 | Face Paint |
-| C | Cyberpunk |
-| B | Black & White |
-| P | Sepia |
-| M | Skin Smoothing |
-| 0 | Reset Filters |
-| S | Capture Photo |
-| R | Start / Stop Video Recording |
-| Q | Exit Application |
-
-## Output Files
-
-Captured photos and recorded videos are saved automatically inside:
-
-```text
-captures/
-├── photos/
-└── videos/
-```
-
-## Face Landmarker Model
-
-The project requires the `face_landmarker.task` model file.
-
-Keep this file in the main project directory, next to `face_detection.py`.
-
-## Team Responsibilities
-
-- Mahmoud: Team Leader & Main Integration.
-- Ahmed: Camera & Video Processing.
-- Manar: Face Detection & Facial Landmarks.
-- Madonna: Filter Positioning & Overlay System.
-- Engy: Virtual Eyewear Filters.
-- Asmaa: Facial Hair Filters.
-- Mayfal: Creative AR Face Effects.
-- Abdelrahman: Image Processing & Visual Effects.
-- Sandy: Keyboard Controls & Filter Selection.
-- Moaz: Photo Capture & Video Recording.
-
-## Project Status
-
-All ten team tasks have been integrated into the main application.
-
-The main camera, face detection, facial filters, creative effects, image processing, keyboard controls, photo capture, and video recording have been tested.
+The team integrated and manually tested the camera pipeline, face landmarks, face overlays, eyewear, facial-hair overlays, creative effects, image-processing effects, keyboard controls, photo capture, and video recording on the development machine. Camera availability and video-codec support may vary across computers.
 
 ---
 
-**Project:** Face Filter Studio  
-**Category:** Computer Perception / Computer Vision
+**Project:** Face Filter Studio
+**Team:** 14
+**Course:** Computer Perception
+**Category:** Computer Vision / Real-Time Face Filtering

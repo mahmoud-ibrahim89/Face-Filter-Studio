@@ -1,0 +1,47 @@
+FACE FILTER STUDIO - TEAM INFORMATION
+=====================================
+
+Team Number: 14
+Project: Face Filter Studio
+University: Minia National University (MNU)
+Faculty: Faculty of Computers and Information
+Program: Artificial Intelligence (AI)
+Academic Year: Fourth Year
+Course: Computer Perception
+Instructor: Dr. Mahmoud Darar
+Teaching Assistant / Supervisor: Alaa Nagi
+Team Leader: Mahmoud Ibrahim Eldesouky Ali
+
+PARTS AND TEAM RESPONSIBILITIES
+-------------------------------
+Part 1  | Ahmed Ashraf Mohamed Ali (أحمد أشرف محمد علي)
+        | Camera & Video Processing (camera.py)
+
+Part 2  | Manar Nady Helmy Abdelhamid (منار نادي حلمي عبد الحميد)
+        | Face Detection & Facial Landmarks (face_detection.py)
+
+Part 3  | Madonna Milad Adel Abdallah (مادونا ميلاد عادل عبد الله)
+        | Filter Positioning & Overlay System (filter_overlay.py)
+
+Part 4  | Engy Khalaf Mahrous Ibrahim (إنجي خلف محروس إبراهيم)
+        | Virtual Eyewear Filters (eyewear_filters.py)
+
+Part 5  | Asmaa Magdy Abdallah Mohamed (أسماء مجدي عبد الله محمد)
+        | Facial Hair Filters (facial_hair_filters.py)
+
+Part 6  | Maivel Emad Maurice Ramzy (مايفل عماد موريس رمزي)
+        | Creative AR Face Effects (creative_filters.py)
+
+Part 7  | Abdelrahman Seif Khalaf Allah (عبد الرحمن سيف خلف الله)
+        | Image Processing & Visual Effects (effects.py)
+
+Part 8  | Sandy Mary Barsoum Kamel (ساندي ماري برسوم كامل)
+        | Keyboard Controls & Filter Selection (controls.py)
+
+Part 9  | Mohamed Adel Ahmed Mohamed (محمد عادل أحمد محمد)
+        | Photo Capture & Video Recording (capture.py)
+
+Part 10 | Mahmoud Ibrahim Eldesouky Ali (محمود إبراهيم الدسوقي علي)
+        | Team Leader, Main Integration & Final Application (main.py)
+
+Note: Part numbers above are the team's submission numbering for the ten work packages.

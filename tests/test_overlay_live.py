@@ -1,5 +1,11 @@
-
+# Make project modules importable when this test is launched directly.
+import sys
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import cv2
 
 from camera import open_camera, read_frame, release_camera
@@ -7,12 +13,7 @@ from face_detection import create_face_landmarker, detect_face
 from filter_overlay import overlay_filter
 
 
-ASSET_PATH = (
-    Path(__file__).resolve().parent
-    / "assets"
-    / "eyewear"
-    / "sunglasses.png"
-)
+ASSET_PATH = PROJECT_ROOT / "assets" / "eyewear" / "sunglasses.png"
 
 glasses = cv2.imread(
     str(ASSET_PATH),
